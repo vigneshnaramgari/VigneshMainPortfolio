@@ -1,11 +1,11 @@
+import ReactDOM from "react-dom/client";
+import App from "./App.jsx";
+import "./index.css";
 
-import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
-import './index.css'
+import "@fontsource/bebas-neue";
+import "@fontsource/inter";
+import "@fontsource/jetbrains-mono/500.css";
 
-// Force dark mode always
-document.documentElement.classList.add('dark');
-
-ReactDOM.createRoot(document.getElementById('root')).render(
-    <App />
-)
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <App />
+);

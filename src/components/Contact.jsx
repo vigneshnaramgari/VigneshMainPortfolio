@@ -1,90 +1,75 @@
-import { useState } from "react";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { SiLeetcode } from "react-icons/si";
-import { MdEmail } from "react-icons/md";
+import { socials } from "../constants/socials";
 
 export default function Contact() {
-  const [result, setResult] = useState("");
-
-  const onSubmit = (event) => {
-    event.preventDefault();
-    const form = event.target;
-    const name = form.name.value;
-    const email = form.email.value;
-    const message = form.message.value;
-
-    const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-
-    window.location.href = `mailto:nsaivignesh2005@gmail.com?subject=${subject}&body=${body}`;
-
-    setResult("Opening your email app...");
-    form.reset();
-  };
-
   return (
-    <section
-      id="contact"
-      className="w-full px-6 md:px-[8%] pt-16 pb-16 bg-gradient-to-b from-transparent to-white/5"
-    >
-      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 items-start">
+    <section id="contact" className="bg-background py-28 text-foreground">
+      <div className="section">
+        <div className="border-b border-border pb-8">
+          <p className="section-label">[ 05 ]</p>
+          <h2 className="section-heading">Contact</h2>
+        </div>
 
-        {/* LEFT SIDE */}
-        <div>
-          <h2 className="text-4xl md:text-5xl font-Ovo mb-6">
-            Let's Work Together
-          </h2>
+        <div className="mt-16 rounded-[2rem] border border-border bg-surface/70 p-8 md:p-10">
+          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+            <div>
+              <h3 className="font-heading text-4xl uppercase leading-[0.95] md:text-5xl">
+                Let&apos;s build something meaningful.
+              </h3>
+              <p className="mt-6 max-w-xl text-lg leading-8 text-neutral-600">
+                I&apos;m open to internships, collaborative projects, and full-time roles.
+                If you have something exciting in mind, I&apos;d love to hear about it.
+              </p>
 
-          <p className="text-white/70 mb-8 leading-relaxed">
-            I'm currently looking for internships, opportunities, and collaborations 
-            where I can apply my skills, gain real-world experience, and contribute 
-            to impactful projects.
-          </p>
+              <a href="mailto:nsaivignesh2005@gmail.com" className="btn-primary mt-8 inline-flex">
+                Say Hello
+              </a>
+            </div>
 
-          <div className="space-y-2 text-white/80">
-            <p className="text-lg font-semibold">Vignesh Naramgari</p>
-            <p>Tirupati, Andhra Pradesh</p>
-            <p>+91-9398442995</p>
-            <a href="mailto:nsaivignesh2005@gmail.com" className="hover:text-white transition">
-              nsaivignesh2005@gmail.com
-            </a>
-          </div>
+            <div className="rounded-[1.5rem] border border-border bg-background/70 p-6">
+              <div className="space-y-8">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.35em] text-neutral-500">Email</p>
+                  <a
+                    href="mailto:nsaivignesh2005@gmail.com"
+                    className="mt-2 block text-lg text-neutral-700 transition-colors hover:text-accent"
+                  >
+                    nsaivignesh2005@gmail.com
+                  </a>
+                </div>
 
-          {/* SOCIAL ICONS */}
-          <div className="flex gap-6 mt-8 text-2xl">
-            <a href="mailto:nsaivignesh2005@gmail.com" className="icon-btn"><MdEmail /></a>
-            <a href="https://www.linkedin.com/in/vignesh-naramgari-205177291" target="_blank" rel="noopener noreferrer" className="icon-btn text-[#0A66C2]"><FaLinkedinIn /></a>
-            <a href="https://github.com/vigneshnaramgari" target="_blank" rel="noopener noreferrer" className="icon-btn"><FaGithub /></a>
-            <a href="https://leetcode.com/vignesh_2210/" target="_blank" rel="noopener noreferrer" className="icon-btn text-[#FFA116]"><SiLeetcode /></a>
+                <div>
+                  <p className="text-xs uppercase tracking-[0.35em] text-neutral-500">Location</p>
+                  <p className="mt-2 text-lg text-neutral-700">Tirupati, Andhra Pradesh, India</p>
+                </div>
+
+                <div>
+                  <p className="mb-4 text-xs uppercase tracking-[0.35em] text-neutral-500">Connect</p>
+                  <div className="flex flex-wrap gap-3">
+                    {socials.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <a
+                          key={item.label}
+                          href={item.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={item.label}
+                          className="icon-btn rounded-full"
+                        >
+                          <Icon size={16} />
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* RIGHT SIDE — FORM */}
-        <form
-          onSubmit={onSubmit}
-          className="p-8 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-lg"
-        >
-          <div className="grid sm:grid-cols-2 gap-5 mb-5">
-            <input type="text" name="name" placeholder="Your Name" required className="input-field" />
-            <input type="email" name="email" placeholder="Your Email" required className="input-field" />
-          </div>
-
-          <textarea rows="5" name="message" placeholder="Your Message" required className="input-field mb-6"></textarea>
-
-          <button
-            type="submit"
-            className="w-full py-3 rounded-full bg-gradient-to-r from-purple-500 to-orange-500 text-white font-semibold hover:opacity-90 transition"
-          >
-            Send Message
-          </button>
-
-          <p className="text-center mt-4 text-white/70 text-sm">{result}</p>
-        </form>
-      </div>
-
-      {/* FOOTER */}
-      <div className="mt-20 text-center text-white/40 text-sm border-t border-white/10 pt-6">
-        © {new Date().getFullYear()} Vignesh Naramgari
+        <div className="mt-8 flex flex-col gap-2 border-t border-border pt-8 text-sm text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Vignesh Naramgari</p>
+        </div>
       </div>
     </section>
   );

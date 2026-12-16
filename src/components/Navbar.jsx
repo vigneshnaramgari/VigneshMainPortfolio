@@ -1,118 +1,139 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
+const links = [
+  { name: "Home", id: "top" },
+  { name: "About", id: "about" },
+  { name: "Skills", id: "skills" },
+  { name: "Projects", id: "projects" },
+  { name: "Certifications", id: "certifications" },
+  { name: "Contact", id: "contact" },
+];
+
 export default function Navbar() {
-  const navRef = useRef();
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("home");
+  const [active, setActive] = useState("top");
+  const [progress, setProgress] = useState(0);
 
-  const links = [
-    { name: "Home", id: "top" },
-    { name: "About", id: "about" },
-    { name: "Skills", id: "skills" },
-    { name: "Projects", id: "projects" },
-    { name: "Certifications", id: "certifications" },
-    { name: "Contact", id: "contact" },
-  ];
-
-  /* 🔹 Navbar Blur on Scroll */
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        navRef.current.classList.add(
-          "bg-white/60",
-          "backdrop-blur-lg",
-          "shadow-sm",
-          "dark:bg-black/40"
-        );
-      } else {
-        navRef.current.classList.remove(
-          "bg-white/60",
-          "backdrop-blur-lg",
-          "shadow-sm",
-          "dark:bg-black/40"
-        );
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  /* 🔹 Active Section Highlight */
-  useEffect(() => {
-    const sections = document.querySelectorAll("section");
+    const sections = links.map(({ id }) => document.getElementById(id)).filter(Boolean);
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActive(visible[0].target.id);
+        }
       },
-      { threshold: 0.6 }
+      { rootMargin: "-20% 0px -60% 0px", threshold: [0, 0.25, 0.5] }
     );
 
-    sections.forEach((sec) => observer.observe(sec));
-    return () => sections.forEach((sec) => observer.unobserve(sec));
+    sections.forEach((section) => observer.observe(section));
+    return () => sections.forEach((section) => observer.unobserve(section));
   }, []);
 
+  useEffect(() => {
+    const onScroll = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const scrollTo = (id) => {
+    setOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <nav ref={navRef} className="fixed w-full z-50 transition-all duration-300">
-      <div className="max-w-6xl mx-auto px-6 lg:px-12 xl:px-[8%] py-5 flex items-center justify-between">
-        {/* LEFT LOGO */}
-        <a href="#top">
-          <div className="px-4 py-2 rounded-xl border border-gray-300 dark:border-white/30 bg-white/70 dark:bg-transparent shadow-sm font-mono text-lg text-indigo-500">
-            &lt; Vignesh /&gt;
-          </div>
-        </a>
-
-        {/* DESKTOP MENU */}
-        <ul className="hidden md:flex items-center gap-8 rounded-full px-10 py-3 bg-white/70 backdrop-blur-md shadow-sm font-Ovo dark:bg-white/5 border border-white/10">
-          {links.map((link) => (
-            <li key={link.id}>
-              <a
-                href={`#${link.id}`}
-                className={`transition ${
-                  active === link.id
-                    ? "text-indigo-500 font-semibold"
-                    : "hover:text-indigo-500"
-                }`}
-              >
-                {link.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        {/* MOBILE BUTTON */}
-        <button className="md:hidden text-white" onClick={() => setOpen(!open)}>
-          {open ? <X size={28} /> : <Menu size={28} />}
-        </button>
-      </div>
-
-      {/* MOBILE MENU */}
-      <div
-        className={`fixed top-0 right-0 h-full w-2/3 bg-black/90 backdrop-blur-xl flex flex-col items-center justify-center gap-8 text-lg transition-transform duration-300 ${
-          open ? "translate-x-0" : "translate-x-full"
-        } md:hidden`}
-      >
-        {links.map((link) => (
-          <a
-            key={link.id}
-            href={`#${link.id}`}
-            onClick={() => setOpen(false)}
-            className={`transition ${
-              active === link.id
-                ? "text-indigo-400 font-semibold"
-                : "hover:text-indigo-400"
-            }`}
+    <>
+      <header className="fixed top-0 left-0 z-50 w-full bg-background/95 backdrop-blur-sm border-b border-border">
+        <nav className="section flex h-14 items-center justify-between">
+          <button
+            type="button"
+            onClick={() => scrollTo("top")}
+            className="font-mono text-base md:text-lg font-medium tracking-tight hover:text-accent transition-colors"
           >
-            {link.name}
-          </a>
-        ))}
-      </div>
-    </nav>
+            {"<VIGNESH/>"}
+          </button>
+
+          <ul className="hidden lg:flex items-center gap-8">
+            {links.slice(1).map((link) => (
+              <li key={link.id}>
+                <button
+                  type="button"
+                  onClick={() => scrollTo(link.id)}
+                  className={`font-body text-[11px] uppercase tracking-[0.3em] transition-colors ${
+                    active === link.id
+                      ? "text-foreground"
+                      : "text-neutral-400 hover:text-foreground"
+                  }`}
+                >
+                  {link.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="lg:hidden w-9 h-9 flex items-center justify-center border border-border"
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </nav>
+
+        <div
+          className="h-px bg-accent origin-left transition-[transform] duration-100"
+          style={{ transform: `scaleX(${progress / 100})` }}
+          aria-hidden="true"
+        />
+      </header>
+
+      {open && (
+        <div className="fixed inset-0 z-40 lg:hidden">
+          <div
+            className="absolute inset-0 bg-black/20"
+            onClick={() => setOpen(false)}
+            aria-hidden="true"
+          />
+          <div className="absolute right-0 top-0 h-full w-full max-w-sm bg-background border-l border-border p-6 pt-20">
+            <div className="flex flex-col gap-1">
+              {links.map((link) => (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => scrollTo(link.id)}
+                  className={`text-left py-4 border-b border-border font-heading text-4xl uppercase transition-colors ${
+                    active === link.id ? "text-accent" : "text-neutral-400"
+                  }`}
+                >
+                  {link.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

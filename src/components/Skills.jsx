@@ -1,65 +1,86 @@
 export default function Skills() {
+  const skills = [
+    {
+      title: "Languages",
+      items: ["C / C++", "Python", "Java", "JavaScript"],
+    },
+    {
+      title: "Frameworks",
+      items: ["React.js", "Node.js", "Express.js", "FastAPI", "LangGraph"],
+    },
+    {
+      title: "Web Technologies",
+      items: [
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "Bootstrap",
+        "REST APIs",
+        "JWT",
+      ],
+    },
+    {
+      title: "AI / LLM",
+      items: ["LangChain", "RAG", "Vector Search", "Prompt Engineering", "CLIP"],
+    },
+    {
+      title: "Cloud",
+      items: ["AWS EC2", "S3", "IAM", "RDS", "CloudWatch"],
+    },
+    {
+      title: "Databases",
+      items: ["MongoDB", "SQL Server"],
+    },
+    {
+      title: "Fundamentals",
+      items: ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks"],
+    },
+  ];
+
   return (
     <section
       id="skills"
-      className="w-full px-6 md:px-[8%] py-12 scroll-mt-24"
+      className="bg-background text-foreground py-28"
     >
-      <h2 className="text-4xl md:text-5xl font-Ovo text-center mb-10">
-        Skills
-      </h2>
+      <div className="section">
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
+        <div className="border-b border-border pb-8">
 
-        {[
-          {
-            title: "Languages",
-            items: ["C / C++", "Python", "Java", "JavaScript"],
-          },
-          {
-            title: "Frameworks",
-            items: ["React.js", "Node.js", "Express.js"],
-          },
-          {
-            title: "Web Tech",
-            items: ["HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "REST APIs", "JWT Auth"],
-          },
-          {
-            title: "Cloud & DevOps",
-            items: ["EC2", "S3", "RDS", "IAM", "CloudWatch"],
-          },
-          {
-            title: "Databases",
-            items: ["MongoDB", "SQL Server"],
-          },
-          {
-            title: "CS Fundamentals",
-            items: ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks"],
-          },
+          <p className="section-label">
+            [ 02 ]
+          </p>
 
+          <h2 className="section-heading">
+            Skills
+          </h2>
 
-        ].map((card) => (
-          <div
-            key={card.title}
-            className="p-5 rounded-xl border border-white/10 
-                       bg-white/[0.04] backdrop-blur-md
-                       hover:border-purple-400/40
-                       hover:shadow-[0_0_25px_rgba(168,85,247,0.15)]
-                       transition-all duration-300"
-          >
-            <h3 className="text-base font-semibold text-white mb-3 tracking-wide">
-              {card.title}
-            </h3>
+        </div>
 
-            <ul className="space-y-1.5 text-sm text-gray-400">
-              {card.items.map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-gradient-to-r from-purple-400 to-orange-400 rounded-full"></span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 border-l border-border mt-16">
+
+          {skills.map((skill) => (
+            <div
+              key={skill.title}
+              className="group border-r border-b border-border p-8 min-h-[280px] hover:bg-black hover:text-white transition-all duration-300"
+            >
+              <p className="font-body text-xs uppercase tracking-[0.35em] text-neutral-500 group-hover:text-neutral-400 mb-6 transition-colors">
+                {skill.title}
+              </p>
+
+              <ul className="space-y-3">
+                {skill.items.map((item) => (
+                  <li
+                    key={item}
+                    className="font-heading text-3xl uppercase leading-none"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+        </div>
 
       </div>
     </section>

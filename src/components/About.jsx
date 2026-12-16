@@ -1,59 +1,55 @@
 export default function About() {
-    return (
-        <section
-            id="about"
-            className="w-full px-6 md:px-[8%] py-12 scroll-mt-24 text-center"
-        >
-            {/* Title */}
-            <h2 className="text-4xl md:text-5xl font-Ovo mb-14">About Me</h2>
+  const highlights = [
+    { title: "B.Tech", subtitle: "CSE (AI & ML)", desc: "SRM University AP | CGPA 7.85" },
+    { title: "Internship", subtitle: "IBM SkillsBuild", desc: "Full Stack Development" },
+    { title: "Focus", subtitle: "Full-Stack & AI", desc: "RAG, agents, and scalable web apps" },
+  ];
 
-            {/* Intro */}
-            <div className="max-w-3xl mx-auto text-gray-300 leading-relaxed mb-16 space-y-4">
-                <p>
-                    I'm <span className="text-white font-semibold">Vignesh Naramgari</span>, a B.Tech Computer Science
-                    student specializing in AI & ML. I build scalable MERN applications, deploy AWS cloud solutions,
-                    and secure RESTful APIs while applying strong fundamentals in Data Structures, Algorithms, and cloud.
+  return (
+    <section id="about" className="bg-background py-28 text-foreground">
+      <div className="section">
+        <div className="rounded-[2rem] border border-border bg-surface/70 p-8 md:p-12">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+            <div>
+              <p className="section-label">[ 01 ]</p>
+              <h2 className="mt-3 font-heading text-[3.2rem] uppercase leading-none md:text-[4.5rem]">
+                About
+              </h2>
+                <p className="mt-6 max-w-xl text-lg leading-8 text-neutral-600">
+                  I&apos;m a Computer Science (AI-ML) undergrad engineering full-stack
+                  applications and applied AI systems—from distributed multi-modal RAG
+                  pipelines and LangGraph agents to secure React, Node.js, and FastAPI
+                  backends.
                 </p>
-                <p>
-                    I have earned AWS and Java certifications, advanced in the Guidewire
-                    DEVTrails hackathon, and enjoy solving real-world problems with full-stack web
-                    development and intelligent machine learning solutions.
-                </p>
+
             </div>
 
-            {/* Cards */}
-            <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                {/* Education */}
-                <div className="p-8 rounded-xl border border-white/10 bg-white/5 backdrop-blur-lg hover:-translate-y-2 transition duration-300 text-left">
-                    <h3 className="text-xl font-semibold text-white mb-2">Education</h3>
+            <div className="rounded-[1.5rem] border border-border bg-background/60 p-6 md:p-8">
+              <div className="grid gap-4 md:grid-cols-3">
+                {highlights.map((item) => (
+                  <div key={item.title} className="rounded-2xl border border-border bg-surface p-4">
+                    <p className="font-heading text-2xl uppercase leading-none">{item.title}</p>
+                    <p className="mt-3 text-sm uppercase tracking-[0.25em] text-neutral-500">
+                      {item.subtitle}
+                    </p>
+                    <p className="mt-2 text-sm text-neutral-600">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
 
-                    <p className="text-white font-medium">
-                        B.Tech in Computer Science and Engineering (AI & ML) <br /> <span className="text-white font-medium">CGPA - 7.85</span>
-                    </p>
-
-                    <p className="text-gray-400 text-sm">
-                        SRM University AP, Andhra Pradesh, India
-                    </p>
-
-                    <p className="text-gray-400 text-sm">
-                        2023 – 2027
-                    </p>
-                </div>
-
-                {/* Experience */}
-                <div className="p-8 rounded-xl border border-white/10 bg-white/5 backdrop-blur-lg hover:-translate-y-2 transition duration-300 text-left">
-                    <h3 className="text-xl font-semibold text-white mb-2">Experience</h3>
-                    <p className="text-white font-medium mb-2">
-                        IBM SkillsBuild (Edunet Foundation) — Full-Stack Development Intern
-                    </p>
-                    <p className="text-gray-400 font-bold mb-4">Jun 2025 – Aug 2025 • Remote</p>
-                    <p className="text-gray-400 leading-relaxed">
-                        Contributed to full-stack development tasks, collaborated with team members, and implemented web application features.
-                        <br />
-                        Gained practical experience in coding, testing, debugging, and deploying solutions using modern web technologies.
-                    </p>
-                </div>
+              <div className="mt-8 border-t border-border pt-6">
+                <p className="text-xs uppercase tracking-[0.35em] text-neutral-500">
+                  Currently exploring
+                </p>
+                <p className="mt-3 text-base leading-7 text-neutral-600">
+                  Building multimodal RAG systems, multi-agent AI applications,
+                  secure full-stack platforms, and cloud-deployable solutions.
+                </p>
+              </div>
             </div>
-        </section>
-    );
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

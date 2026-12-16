@@ -1,44 +1,35 @@
 export default function Certifications() {
+  const certifications = [
+    { title: "AWS Certified Cloud Practitioner", year: "Apr 2026" },
+    { title: "IBM SkillsBuild — Web Development Fundamentals", year: "2025" },
+    { title: "Guidewire DEVTrails - Hackathon", year: "2026" },
+  ];
+
   return (
-    <section id="certifications" className="w-full px-6 md:px-[8%] py-12 scroll-mt-24">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-Ovo text-center mb-12 text-white">
-          Certifications & Hackathons
-        </h2>
+    <section id="certifications" className="bg-background py-28 text-foreground">
+      <div className="section">
+        <div className="border-b border-border pb-8">
+          <p className="section-label">[ 04 ]</p>
+          <h2 className="section-heading">Certifications</h2>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="p-8 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl hover:-translate-y-2 transition duration-300">
-            <h3 className="text-2xl font-semibold text-white mb-4">Certifications</h3>
-            <ul className="space-y-3 text-gray-300">
-              <li>
-                <span className="font-semibold text-white">AWS Certified Cloud Practitioner</span>
-                <div className="text-sm text-gray-400">Apr 2026</div>
-              </li>
-              <li>
-                <span className="font-semibold text-white">Oracle Certified Professional: Java SE 17 Developer</span>
-                <div className="text-sm text-gray-400">Feb 2026</div>
-              </li>
-              <li>
-                <span className="font-semibold text-white">Web Development Fundamentals — IBM SkillsBuild</span>
-                <div className="text-sm text-gray-400">Jul 2025</div>
-              </li>
-            </ul>
-          </div>
+        <div className="mt-16 rounded-[2rem] border border-border bg-surface/70 p-6 md:p-8">
+          <p className="text-xs uppercase tracking-[0.35em] text-neutral-500">
+            Selected highlights
+          </p>
 
-          <div className="p-8 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl hover:-translate-y-2 transition duration-300">
-            <h3 className="text-2xl font-semibold text-white mb-4">Hackathons</h3>
-            <div className="text-gray-300 space-y-4">
-              <div>
-                <p className="font-semibold text-white">Guidewire DEVTrails University Hackathon</p>
-                <p className="text-sm text-gray-400">Advanced to Phase 3</p>
-                <p className="text-sm text-gray-400">Ongoing 2025</p>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {certifications.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-[1.25rem] border border-border bg-background/70 p-6"
+              >
+                <p className="font-mono text-sm text-accent">{item.year}</p>
+                <h3 className="mt-3 font-heading text-2xl uppercase leading-tight">
+                  {item.title}
+                </h3>
               </div>
-              <div>
-                <p className="font-semibold text-white">Sustainable Development Goals (SDG) Hackathon</p>
-                <p className="text-sm text-gray-400">Participated in SDG-focused hackathon challenges</p>
-                <p className="text-sm text-gray-400">2025</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
