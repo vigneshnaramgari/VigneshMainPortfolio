@@ -14,12 +14,21 @@
 }
 
 html {
-  scroll-padding-top: 90px;
+  scroll-behavior: smooth;
 }
 
 html,
 body {
   overflow-x: hidden;
+}
+
+#root {
+  min-width: 0;
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 3.5rem;
 }
 
 body {
@@ -89,7 +98,7 @@ button:focus-visible {
 
 @layer components {
   .section {
-    @apply mx-auto max-w-7xl px-6 md:px-12 lg:px-20;
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 md:px-12 lg:px-20;
   }
 
   .section-label {

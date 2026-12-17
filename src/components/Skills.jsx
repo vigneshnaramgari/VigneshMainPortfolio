@@ -40,7 +40,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="bg-background text-foreground py-28"
+      className="bg-background text-foreground py-20 md:py-24"
     >
       <div className="section">
 

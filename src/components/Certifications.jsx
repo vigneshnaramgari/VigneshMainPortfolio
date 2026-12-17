@@ -6,7 +6,7 @@ export default function Certifications() {
   ];
 
   return (
-    <section id="certifications" className="bg-background py-28 text-foreground">
+    <section id="certifications" className="bg-background py-20 text-foreground md:py-24">
       <div className="section">
         <div className="border-b border-border pb-8">
           <p className="section-label">[ 04 ]</p>

@@ -3,24 +3,25 @@ import { socials } from "../constants/socials";
 
 export default function Header() {
   return (
-    <section id="top" className="relative flex min-h-screen items-center overflow-hidden py-24">
+    <section
+      id="top"
+      className="relative flex min-h-[calc(100vh-3.5rem)] items-center overflow-hidden pb-10 pt-14 sm:pb-12 sm:pt-16"
+    >
       <div className="section w-full">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div>
-
-            <h1 className="mt-6 font-heading text-display uppercase leading-[0.9]">
+        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <div className="text-center lg:text-left">
+            <h1 className="font-heading text-display uppercase leading-[0.9]">
               Vignesh
               <span className="mt-2 block text-accent">Naramgari</span>
             </h1>
 
-           <p className="mt-6 max-w-xl text-lg leading-8 text-neutral-600">
-            Computer Science (AI &amp; ML) undergraduate engineering full-stack web
-            platforms, distributed multi-modal RAG pipelines, and multi-agent AI
-            systems.
-           </p>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-neutral-600 sm:text-lg sm:leading-8 lg:mx-0">
+              Computer Science (AI &amp; ML) undergraduate engineering full-stack web
+              platforms, distributed multi-modal RAG pipelines, and multi-agent AI
+              systems.
+            </p>
 
-
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
               <a
                 href="#projects"
                 className="btn-primary inline-flex items-center gap-2"
@@ -33,7 +34,7 @@ export default function Header() {
               </a>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
               {socials.map(({ icon: Icon, label, href }) => (
                 <a
                   key={label}
@@ -54,7 +55,7 @@ export default function Header() {
               <img
                 src="/Vignesh_Profile.png"
                 alt="Vignesh Naramgari"
-                className="w-72 rounded-[1.5rem] object-cover sm:w-80 md:w-[22rem]"
+                className="h-auto w-[min(72vw,18rem)] rounded-[1.5rem] object-cover sm:w-80 md:w-[22rem]"
               />
             </div>
           </div>
