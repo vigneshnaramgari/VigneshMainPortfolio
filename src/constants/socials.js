@@ -2,11 +2,14 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { MdEmail } from "react-icons/md";
 
+export const emailHref =
+  "https://mail.google.com/mail/?view=cm&fs=1&to=nsaivignesh2005@gmail.com";
+
 export const socials = [
   {
     icon: MdEmail,
     label: "Email",
-    href: "mailto:nsaivignesh2005@gmail.com",
+    href: emailHref,
   },
   {
     icon: FaLinkedinIn,

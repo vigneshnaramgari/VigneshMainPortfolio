@@ -1,4 +1,4 @@
-import { socials } from "../constants/socials";
+import { emailHref, socials } from "../constants/socials";
 
 export default function Contact() {
   return (
@@ -20,7 +20,12 @@ export default function Contact() {
                 If you have something exciting in mind, I&apos;d love to hear about it.
               </p>
 
-              <a href="mailto:nsaivignesh2005@gmail.com" className="btn-primary mt-8 inline-flex">
+              <a
+                href={emailHref}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary mt-8 inline-flex"
+              >
                 Say Hello
               </a>
             </div>
@@ -30,7 +35,9 @@ export default function Contact() {
                 <div>
                   <p className="text-xs uppercase tracking-[0.35em] text-neutral-500">Email</p>
                   <a
-                    href="mailto:nsaivignesh2005@gmail.com"
+                    href={emailHref}
+                    target="_blank"
+                    rel="noreferrer"
                     className="mt-2 block text-lg text-neutral-700 transition-colors hover:text-accent"
                   >
                     nsaivignesh2005@gmail.com
