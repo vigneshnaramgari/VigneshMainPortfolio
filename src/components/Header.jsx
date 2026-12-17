@@ -5,7 +5,7 @@ export default function Header() {
   return (
     <section
       id="top"
-      className="relative flex min-h-screen items-center overflow-hidden pb-10 pt-24 sm:pb-12 md:pt-28"
+      className="relative mt-14 flex min-h-[calc(100vh-3.5rem)] items-center justify-center overflow-x-hidden py-8"
     >
       <div className="section w-full">
         <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
