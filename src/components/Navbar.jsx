@@ -112,8 +112,8 @@ export default function Navbar() {
                   }}
                   className={`font-body text-[11px] uppercase tracking-[0.3em] transition-colors ${
                     active === link.id
-                      ? "text-foreground"
-                      : "text-neutral-400 hover:text-foreground"
+                      ? "text-accent"
+                      : "text-black"
                   }`}
                 >
                   {link.name}
@@ -162,7 +162,7 @@ export default function Navbar() {
                     scrollTo(link.id);
                   }}
                   className={`text-left py-4 border-b border-border font-heading text-4xl uppercase transition-colors ${
-                    active === link.id ? "text-accent" : "text-neutral-400"
+                    active === link.id ? "text-accent" : "text-black"
                   }`}
                 >
                   {link.name}
