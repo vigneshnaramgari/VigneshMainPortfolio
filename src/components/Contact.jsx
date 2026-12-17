@@ -2,7 +2,10 @@ import { emailHref, socials } from "../constants/socials";
 
 export default function Contact() {
   return (
-    <section id="contact" className="bg-background py-20 text-foreground md:py-24">
+    <section
+      id="contact"
+      className="scroll-mt-14 bg-background pb-20 pt-6 text-foreground md:pb-24 md:pt-8"
+    >
       <div className="section">
         <div className="border-b border-border pb-8">
           <p className="section-label">[ 05 ]</p>

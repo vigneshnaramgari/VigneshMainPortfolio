@@ -27,10 +27,6 @@ body {
   overflow-x: clip;
 }
 
-section[id] {
-  scroll-margin-top: 3.5rem;
-}
-
 body {
   @apply bg-background text-foreground font-body antialiased;
   background-image: radial-gradient(circle at top left, rgba(17, 17, 17, 0.04), transparent 32%),

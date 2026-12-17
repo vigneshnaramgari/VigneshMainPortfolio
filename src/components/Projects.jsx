@@ -73,7 +73,10 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="bg-background py-20 text-foreground md:py-24">
+    <section
+      id="projects"
+      className="scroll-mt-14 bg-background pb-20 pt-6 text-foreground md:pb-24 md:pt-8"
+    >
       <div className="section">
         <div className="border-b border-border pb-8">
           <p className="section-label">[ 03 ]</p>

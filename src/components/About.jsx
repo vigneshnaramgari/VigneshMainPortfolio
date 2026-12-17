@@ -6,7 +6,10 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="bg-background py-20 text-foreground md:py-24">
+    <section
+      id="about"
+      className="scroll-mt-14 bg-background pb-20 pt-6 text-foreground md:pb-24 md:pt-8"
+    >
       <div className="section">
         <div className="rounded-[2rem] border border-border bg-surface/70 p-8 md:p-12">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
