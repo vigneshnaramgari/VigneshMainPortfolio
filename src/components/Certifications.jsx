@@ -1,7 +1,23 @@
 export default function Certifications() {
   const certifications = [
-    { title: "AWS Certified Cloud Practitioner", year: "Apr 2026" },
-    { title: "IBM SkillsBuild — Web Development Fundamentals", year: "2025" },
+    {
+      title: "AWS Certified Cloud Practitioner",
+      year: "Apr 2026",
+      credentialUrl:
+        "https://cp.certmetrics.com/amazon/en/public/verify/credential/88c504844f1c4507bbb87a92af59ff74",
+    },
+    {
+      title: "Oracle Certified Professional: Java SE 17 Developer",
+      year: "Feb 2026",
+      credentialUrl:
+        "https://catalog-education.oracle.com/pls/certview/sharebadge?id=77DF8C4001F4B252F6137F6653EC26DEC306462E4D485F9A1D3E9C0DA7E40E82",
+    },
+    {
+      title: "Web Development Fundamentals — IBM SkillsBuild",
+      year: "Jul 2025",
+      credentialUrl:
+        "https://www.credly.com/badges/4373ad49-e373-47c3-a8e4-e20e58e228f5",
+    },
     { title: "Guidewire DEVTrails - Hackathon", year: "2026" },
   ];
 
@@ -31,6 +47,16 @@ export default function Certifications() {
                 <h3 className="mt-3 font-heading text-2xl uppercase leading-tight">
                   {item.title}
                 </h3>
+                {item.credentialUrl && (
+                  <a
+                    href={item.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-block text-sm font-medium text-accent underline underline-offset-4 transition-opacity hover:opacity-75"
+                  >
+                    View Credential
+                  </a>
+                )}
               </div>
             ))}
           </div>
