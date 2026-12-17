@@ -3,6 +3,27 @@ import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 
 const projects = [
   {
+    title: "Fusion RAG",
+    subtitle: "Multimodal Retrieval Platform",
+    desc: "A retrieval system for querying text, images, audio, and video together. A background pipeline processes large uploads asynchronously, CLIP embeddings support cross-modal search, and the API streams LLM responses.",
+    tech: ["FastAPI", "CLIP", "Celery", "Redis", "Qdrant", "Docker"],
+    github: "https://github.com/vigneshnaramgari/FusionRAG",
+  },
+  {
+    title: "MarketPulse AI",
+    subtitle: "Multi-Agent Equity Research",
+    desc: "An equity research tool that analyzes a company through specialized research, financial, news, bull, bear, and risk agents. It combines their findings into a recommendation and report, with a dashboard for charts and watchlists.",
+    tech: ["Python", "LangGraph", "FastAPI", "Groq", "yfinance"],
+    github: "https://github.com/vigneshnaramgari/MarketPulseAI",
+  },
+  {
+    title: "CodeSense",
+    subtitle: "AI Coding Assistant for VS Code",
+    desc: "A local-first VS Code assistant for inline code completion, diagnostics, bug fixing, and chat. It supports multiple OpenAI-compatible providers and uses the code around the cursor to generate fill-in-the-middle completions.",
+    tech: ["JavaScript", "VS Code API", "Groq", "Ollama", "LLMs"],
+    github: "https://github.com/vigneshnaramgari/CodeSense",
+  },
+  {
     title: "BloodLink",
     subtitle: "Blood Bank Management System",
     desc: "A MERN platform for coordinating donors, recipients, and administrators. It manages blood inventory and emergency requests, matches eligible donors to recipients, and supports request approvals through role-based dashboards.",
@@ -23,27 +44,6 @@ const projects = [
     desc: "A personal finance app that turns a user's income, expenses, savings target, and risk profile into a monthly plan using Gemini. It also includes a chatbot that answers questions using the user's goals and conversation history.",
     tech: ["React", "Node.js", "Express", "MongoDB", "Gemini API"],
     github: "https://github.com/vigneshnaramgari/Harmoney",
-  },
-  {
-    title: "Fusion RAG",
-    subtitle: "Multimodal Retrieval Platform",
-    desc: "A retrieval system for querying text, images, audio, and video together. A background pipeline processes large uploads asynchronously, CLIP embeddings support cross-modal search, and the API streams LLM responses.",
-    tech: ["FastAPI", "CLIP", "Celery", "Redis", "Qdrant", "Docker"],
-    github: "https://github.com/vigneshnaramgari/FusionRAG",
-  },
-  {
-    title: "MarketPulse AI",
-    subtitle: "Multi-Agent Equity Research",
-    desc: "An equity research tool that analyzes a company through specialized research, financial, news, bull, bear, and risk agents. It combines their findings into a recommendation and report, with a dashboard for charts and watchlists.",
-    tech: ["Python", "LangGraph", "FastAPI", "Groq", "yfinance"],
-    github: "https://github.com/vigneshnaramgari/MarketPulseAI",
-  },
-  {
-    title: "CodeSense",
-    subtitle: "AI Coding Assistant for VS Code",
-    desc: "A local-first VS Code assistant for inline code completion, diagnostics, bug fixing, and chat. It supports multiple OpenAI-compatible providers and uses the code around the cursor to generate fill-in-the-middle completions.",
-    tech: ["JavaScript", "VS Code API", "Groq", "Ollama", "LLMs"],
-    github: "https://github.com/vigneshnaramgari/CodeSense",
   },
   {
     title: "Loan Default Prediction",
